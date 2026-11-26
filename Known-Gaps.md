@@ -3,7 +3,7 @@ What the data does not cover, and what is easy to misread. If you find something
 ## State votes
 
 - **Passage votes only.** Amendments, procedural motions and committee votes are not included, so `rollNumber` has gaps.
-- **Check close votes against the bill's status.** `result` is `"Pass"` on a simple majority, except for state constitutional amendments. A Georgia bill needs a [majority of the chamber's total membership](https://www.georgiaencyclopedia.org/articles/government-politics/legislative-process-overview/) (91 in the House, 29 in the Senate), so a bill vote below that can be marked `"Pass"` although it failed. For `HB` and `SB` votes, compare `yea` with those numbers.
+- **Check close votes against the official status.** Some failed votes are marked `"Pass"`. A Georgia bill needs a [majority of the chamber's total membership](https://www.georgiaencyclopedia.org/articles/government-politics/legislative-process-overview/) (91 in the House, 29 in the Senate), and a state constitutional amendment needs two-thirds (120 and 38). If an `HB`, `SB` or amendment vote marked `"Pass"` is below its number, check the measure on [legis.ga.gov](https://www.legis.ga.gov/). A low tally alone is not proof: a few such bills are officially recorded as passed.
 - **Bundled calendars repeat.** One floor vote appears once per bill with identical tallies.
 - **Use `chamber`, not the motion text.** "Agree to Senate Substitute" is a House vote.
 - **Two votes on one bill in one day happen.** Use `rollNumber` and `time` to order them.
@@ -25,12 +25,18 @@ What the data does not cover, and what is easy to misread. If you find something
 - Voice votes and unanimous consent leave no roll call, so they are absent.
 - An en bloc Senate vote covers a group of nominations. It does not show a view on any one nominee.
 - `memberVotes` can include members who have left. In an election of the Speaker, `vote` is a person's name.
-- A Senator's record may omit the `district` field, so don't assume it is present.
+- `district` is `null` for Senators.
 
 ## Elections
 
-- A race has no `winner` until certification has been recorded, and not every decided race has one. Judicial and district attorney races in particular may not.
+- A race in `races.json` has no `winner` until certification has been recorded, and not every decided race has one. Judicial and district attorney races in particular may not; look for them in the [certified results](https://github.com/Votega/ga-races-elections#election-results).
 - A candidate listed in an earlier phase may no longer be on the ballot. Check the race's `activePhase`.
+- Only certified elections are in `results/`. Unofficial counts are on the [VoteGA results pages](https://www.votega.org/results/).
+- `winner` and `outcome` in the results are derived by VoteGA from certified counts. In a primary, `winner` means the nominee.
+- A blank vote count is not zero. In the 2026 general, the Waycross Judicial Circuit District Attorney contest is `not-reported`.
+- Some counties report no vote-method split, so adding the method columns can fall short of `votes`.
+- Results have no precinct breakdown.
+- Early-voting files are refreshed by hand. Check `asOf`.
 - Georgia voters don't register by party, so early-voting data cannot say which party's voters turned out.
 - The 2022 early-voting comparison is limited because the state's source file is incomplete. See the [early-voting notes](https://github.com/Votega/ga-races-elections#early-voting-early-vote2026-general).
 
